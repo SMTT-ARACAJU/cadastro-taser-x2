@@ -1,7 +1,7 @@
 // Service worker · Cadastro TASER X2 — guarda só os arquivos do app (nunca dados do servidor).
-const VERSAO = 'c0f23ac442';
+const VERSAO = '94f23f662d';
 const CACHE = 'cadx-' + VERSAO;
-const BASICO = ["./","index.html","styles.css?v=c0f23ac442","config.js","manifest.webmanifest","app.js?v=c0f23ac442","anton-400.woff2","c-66FJJR4W.js","c-6BOBXHGF.js","c-6SXDXBCW.js","c-7GNGFUYR.js","c-DLMFWG5R.js","c-E2RFIR77.js","c-E7WFYTUG.js","c-LP7CHXR2.js","c-RLBEWEIR.js","c-XGF4DDO2.js","c-XIA4ISSD.js","capa-cadastro.webp","icone-180.png","icone-192.png","icone-512.png","icone-maskable-512.png","inter-400.woff2","inter-600.woff2","inter-700.woff2","inter-800.woff2","logo-smtt.png"];
+const BASICO = ["./","index.html","styles.css?v=94f23f662d","config.js","manifest.webmanifest","app.js?v=94f23f662d","anton-400.woff2","c-66FJJR4W.js","c-6BOBXHGF.js","c-6SXDXBCW.js","c-7GNGFUYR.js","c-AFNQ6TXV.js","c-DLMFWG5R.js","c-EWEJ6XKJ.js","c-LP7CHXR2.js","c-RLBEWEIR.js","c-RSBNIWUM.js","c-T6FXIUIH.js","capa-cadastro.webp","icone-180.png","icone-192.png","icone-512.png","icone-maskable-512.png","inter-400.woff2","inter-600.woff2","inter-700.woff2","inter-800.woff2","logo-smtt.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASICO)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('cadx-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
