@@ -1,7 +1,7 @@
 // Service worker · Cadastro TASER X2 — guarda só os arquivos do app (nunca dados do servidor).
-const VERSAO = '4f97f3750a';
+const VERSAO = 'c0f23ac442';
 const CACHE = 'cadx-' + VERSAO;
-const BASICO = ["./","index.html","styles.css?v=4f97f3750a","config.js","manifest.webmanifest","assets/app.js?v=4f97f3750a","assets/c-66FJJR4W.js","assets/c-6BOBXHGF.js","assets/c-6SXDXBCW.js","assets/c-7GNGFUYR.js","assets/c-DLMFWG5R.js","assets/c-E2RFIR77.js","assets/c-E7WFYTUG.js","assets/c-LP7CHXR2.js","assets/c-RLBEWEIR.js","assets/c-V6RUWAXG.js","assets/c-XIA4ISSD.js","fonts/anton-400.woff2","fonts/inter-400.woff2","fonts/inter-600.woff2","fonts/inter-700.woff2","fonts/inter-800.woff2","img/capa-cadastro.webp","img/icone-180.png","img/icone-192.png","img/icone-512.png","img/icone-maskable-512.png","img/logo-smtt.png"];
+const BASICO = ["./","index.html","styles.css?v=c0f23ac442","config.js","manifest.webmanifest","app.js?v=c0f23ac442","anton-400.woff2","c-66FJJR4W.js","c-6BOBXHGF.js","c-6SXDXBCW.js","c-7GNGFUYR.js","c-DLMFWG5R.js","c-E2RFIR77.js","c-E7WFYTUG.js","c-LP7CHXR2.js","c-RLBEWEIR.js","c-XGF4DDO2.js","c-XIA4ISSD.js","capa-cadastro.webp","icone-180.png","icone-192.png","icone-512.png","icone-maskable-512.png","inter-400.woff2","inter-600.woff2","inter-700.woff2","inter-800.woff2","logo-smtt.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASICO)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('cadx-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
-    if (res.ok && (u.pathname.includes('/vendor/') || u.pathname.includes('/assets/') || u.pathname.includes('/fonts/') || u.pathname.includes('/img/'))) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); }
+    if (res.ok && /\.(js|wasm|gz|woff2|png|webp|jpg)$/.test(u.pathname)) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); }
     return res;
   })));
 });
